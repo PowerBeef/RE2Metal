@@ -42,7 +42,11 @@ for _ in $(seq 60); do
     sleep 15
 done
 [ -d "$app" ] || fail "Apple has not approved it yet; see $out/notarized.log"
-xcrun stapler validate -q "$app"
+for try in 1 2 3 4 5; do # it asks Apple's servers, which do not always answer
+    xcrun stapler validate -q "$app" && break
+    [ "$try" -lt 5 ] || fail "the notarization ticket could not be checked: xcrun stapler validate \"$app\""
+    sleep 5
+done
 spctl --assess --type execute "$app" || fail "macOS would refuse to open it"
 ditto -c -k --keepParent "$app" "$zip"
 echo "Done: $zip, $(du -h "$zip" | cut -f1 | xargs), version $(defaults read "$PWD/$app/Contents/Info.plist" CFBundleShortVersionString)"
