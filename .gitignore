@@ -1,0 +1,26 @@
+# --- Original game files: never commit any of these ---
+/_local/
+setup_resident_evil_2*
+*.exe
+*.dll
+*.bin
+*.EXE
+*.DLL
+*.BIN
+/GameData/
+*.re2data/
+
+# --- Generated from the user's own executable: never commit ---
+/generated/
+
+# --- Build products and local state ---
+/build/
+/DerivedData/
+*.xcodeproj/
+*.xcworkspace/
+/.venv/
+__pycache__/
+*.gputrace/
+Local.xcconfig
+.DS_Store
+/app/Generated/

@@ -1,0 +1,13 @@
+{
+  "_comment": "Functions of the original program that the runtime replaces or observes, by address. Keyed by the SHA-256 of the executable.",
+  "5cef4bea4d864d76329274a4fd1720bf7bc1438bc52e666b563989a00c1ccca4": {
+    "game": "leon", "release": "GOG 1.0 hotfix5",
+    "hooks": { "0x4124E0": "hook_log", "0x413460": "hook_text_overlay", "0x4D9740": "hook_control_leon", "0x4C19C0": "hook_pad_leon", "0x4C1A50": "hook_joystick_leon",
+      "0x50A6C0": "hook_menu_leon", "0x50A8B0": "hook_menu_leon", "0x50AD40": "hook_menu_leon", "0x50B890": "hook_menu_leon", "0x50D150": "hook_menu_leon", "0x50D2B0": "hook_menu_leon" }
+  },
+  "79e09de3ab921260f233e3b186abb9820aa3254c9059dc93780fd1a87fab8999": {
+    "game": "claire", "release": "GOG 1.0 hotfix5",
+    "hooks": { "0x4DAD70": "hook_log", "0x413450": "hook_text_overlay", "0x4D9990": "hook_control_claire", "0x4C1C40": "hook_pad_claire", "0x4C1CD0": "hook_joystick_claire",
+      "0x50A930": "hook_menu_claire", "0x50AB20": "hook_menu_claire", "0x50AFB0": "hook_menu_claire", "0x50BB00": "hook_menu_claire", "0x50D3C0": "hook_menu_claire", "0x50D520": "hook_menu_claire" }
+  }
+}

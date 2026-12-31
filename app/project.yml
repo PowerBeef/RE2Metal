@@ -1,0 +1,111 @@
+# XcodeGen project: `tools/build.sh` turns it into RE2Metal.xcodeproj.
+name: RE2Metal
+options:
+  deploymentTarget: { macOS: "27.0", iOS: "27.0" }
+  defaultConfig: Release
+configFiles: { Debug: Config.xcconfig, Release: Config.xcconfig }
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    CLANG_CXX_LANGUAGE_STANDARD: c++20
+    CLANG_ENABLE_OBJC_ARC: YES
+    ARCHS: arm64
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEAD_CODE_STRIPPING: YES
+    MTL_LANGUAGE_REVISION: Metal41
+    MTL_FAST_MATH: YES
+
+targetTemplates:
+  # The C code tools/convert.py generated from the user's own copy of the game.
+  # Always optimised: unoptimised, it is too slow and too large to be of use.
+  Game:
+    type: library.static
+    sources: [{ path: ../generated, optional: true }]
+    settings:
+      GCC_OPTIMIZATION_LEVEL: "2"
+      GCC_WARN_INHIBIT_ALL_WARNINGS: YES
+      GCC_GENERATE_DEBUGGING_SYMBOLS: NO
+      CLANG_ENABLE_MODULES: NO
+      HEADER_SEARCH_PATHS: $(SRCROOT)/../runtime/include
+  App:
+    type: application
+    sources:
+      - { path: Shared }
+      - { path: Bridge }
+      - { path: ../runtime }
+      - { path: ../shaders }
+      - { path: ../GameData, type: folder, buildPhase: resources, optional: true }
+    settings:
+      PRODUCT_NAME: RE2Metal
+      PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID)
+      SWIFT_OBJC_BRIDGING_HEADER: Bridge/Bridging-Header.h
+      HEADER_SEARCH_PATHS: $(SRCROOT)/../runtime/include $(SRCROOT)/../runtime/src $(SRCROOT)/../shaders
+      GCC_OPTIMIZATION_LEVEL: "2"
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: ""
+      OTHER_LDFLAGS: >-
+        -liconv -framework AVFoundation -framework AVFAudio -framework CoreMedia -framework CoreVideo -framework CoreGraphics
+        -framework CoreText -framework CoreHaptics -framework GameController -framework ImageIO -framework Metal -framework QuartzCore
+
+targets:
+  GameMac: { templates: [Game], platform: macOS }
+  GamePhone: { templates: [Game], platform: iOS }
+  RE2Metal Mac:
+    templates: [App]
+    platform: macOS
+    dependencies: [{ target: GameMac }]
+    info:
+      path: Generated/Mac-Info.plist
+      properties:
+        CFBundleDisplayName: RE2Metal
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.adventure-games  # Game Mode
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        GCSupportsControllerUserInteraction: true
+        GCSupportedGameControllers: [{ ProfileName: ExtendedGamepad }]
+        GCSupportsGameMode: true
+        NSHighResolutionCapable: true
+    settings:
+      CODE_SIGN_IDENTITY: "-"
+      CODE_SIGN_STYLE: Manual
+      DEVELOPMENT_TEAM: ""
+      ENABLE_HARDENED_RUNTIME: YES
+  RE2Metal iPhone:
+    templates: [App]
+    platform: iOS
+    sources: [{ path: iOS }]
+    dependencies: [{ target: GamePhone }]
+    info:
+      path: Generated/iPhone-Info.plist
+      properties:
+        CFBundleDisplayName: RE2Metal
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.adventure-games
+        LSRequiresIPhoneOS: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UIFileSharingEnabled: true          # saved games show up in Files
+        GCSupportsControllerUserInteraction: true
+        GCSupportedGameControllers: [{ ProfileName: ExtendedGamepad }]
+        GCSupportsGameMode: true
+        UIRequiredDeviceCapabilities: [arm64, metal]
+        UILaunchScreen: { UIColorName: "" }
+        UIUserInterfaceStyle: Dark          # keeps the launch screen black
+        UIApplicationSceneManifest: { UIApplicationSupportsMultipleScenes: false }
+        # Landscape only: the game is drawn for a 4:3 screen, with the controls beside it.
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationLandscapeLeft]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationLandscapeLeft]
+    settings:
+      TARGETED_DEVICE_FAMILY: "1,2"
+      CODE_SIGN_STYLE: Automatic
+      SUPPORTS_MACCATALYST: NO
+
+schemes:
+  RE2Metal Mac:
+    build: { targets: { RE2Metal Mac: all } }
+    run: { config: Release }
+  RE2Metal iPhone:
+    build: { targets: { RE2Metal iPhone: all } }
+    run: { config: Release }

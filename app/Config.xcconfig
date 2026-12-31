@@ -1,0 +1,5 @@
+// Settings for everyone. Put your own in Local.xcconfig (ignored by Git), for example
+//   DEVELOPMENT_TEAM = ABCDE12345
+//   BUNDLE_ID = com.yourname.re2metal
+BUNDLE_ID = io.github.re2metal
+#include? "Local.xcconfig"
