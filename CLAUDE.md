@@ -6,7 +6,7 @@ RE2Metal turns a player's own GOG copy of *Resident Evil 2* (1999, PC) into nati
 
 ## Rules
 
-- **Nothing from the game may be committed, published or uploaded.** `GameData/`, `generated/`, `_local/`, the GOG installer and every built app contain Capcom's work. Git ignores them; check what is staged anyway. Pictures, text or code taken from the game do not belong in the source either: the start screen's art is extracted from the player's copy at conversion (`tools/art.py`).
+- **Nothing from the game may be committed, published or uploaded.** `GameData/`, `generated/`, `_local/`, the GOG installer and every built app contain Capcom's work. Git ignores them; check what is staged anyway. Pictures, text or code taken from the game do not belong in the source either: the start screen's art is extracted from the player's copy at conversion (`tools/art.py`). The one exception, decided by the owner, are the four screenshots in the README (`docs/images/screen-*.webp`): real pictures of the app, with Capcom's copyright beside them, and neither the title screen nor Capcom's logo.
 - Work happens on `main` only: no feature branches, no pull requests.
 
 ## Commands
@@ -88,7 +88,7 @@ Times are game seconds. The actions and environment variables are listed at the 
 
 ### README and releases
 
-- The README's pictures are in `docs/images`. `docs/artwork/render.sh` makes most of them from `artwork.html` with Google Chrome and `cwebp`/`img2webp`; the slots and the heartbeat are hand-written SVG, and `builder.webp` is a film of a real run of the Builder. The film leaves out the states in which the Builder shows pictures from the player's copy.
+- The README's pictures are in `docs/images`. `docs/artwork/render.sh` makes most of them from `artwork.html` with Google Chrome and `cwebp`/`img2webp`; the slots and the heartbeat are hand-written SVG, and `builder.webp` is a film of a real run of the Builder. The film leaves out the states in which the Builder shows pictures from the player's copy. `render.sh device|window <picture> <name>` frames a screenshot.
 - The touch and controller pictures repeat `PlayLayout` (`app/iOS/TouchControls.swift`) and `gamepad.mm`. Change them together.
 - A release: commit and push, run `tools/release.sh`, then `gh release create vX.Y build/release/RE2Metal-Builder.zip`. The README links to the latest release by that file name. Versions: `MARKETING_VERSION` in the Builder's project and in `app/project.yml`.
 
@@ -99,4 +99,4 @@ Times are game seconds. The actions and environment variables are listed at the 
 - The touch stick must not cover the picture. The buttons form a fan around the thumb, and their labels follow `Situation`.
 - While touch is in use, the game aims by itself in both modes. A controller restores the original behaviour, switching live when it is connected or disconnected. The Mac never forces auto-aim.
 - The Builder looks like the quiet room with the typewriter: one picture, night that turns to morning with the progress, Liquid Glass panels on it, and only the main button tinted. Pictures from the game appear in it only after the player's copy was converted.
-- The app icon is the typewriter, generated for this project. No icon or picture may come from the game.
+- The app icon is the typewriter, generated for this project. No icon, and no picture in the source of the apps, may come from the game.

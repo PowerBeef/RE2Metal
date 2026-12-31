@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- The README's pictures. docs/artwork/render.sh turns each section into a file in docs/images.
-     Nothing here is from the game, and nothing may be: the README is public. -->
+     Nothing here is from the game. The only pictures of the game are the screenshots, which render.sh frames. -->
 <meta charset="utf-8">
 <style>
   :root { --fine: #73ed99; --action: #218054; --paper: #e6dbc2; --ink: #211c1a; --night: #0b1211; --line: rgb(255 255 255 / .16); --soft: rgb(235 242 238 / .66) }
@@ -41,6 +41,11 @@
   .phone .stick { background: rgb(255 255 255 / .07); border-color: rgb(255 255 255 / .4) }
   .phone .knob { width: 58px; height: 58px; border-radius: 50%; background: rgb(255 255 255 / .42) }
   .phone .say { position: absolute; left: 169px; width: 536px; bottom: 22px; text-align: center; font: 400 22px "American Typewriter"; text-shadow: 0 2px 8px #000, 0 0 3px #000; padding-right: 120px }
+
+  /* Screenshots, put into the frames below */
+  .phone .shot { position: absolute; inset: 0; width: 874px; height: 402px }
+  #window { width: 920px; height: 690px; border-radius: 21px } #window .shot { display: block; width: 920px; height: 690px }
+  #window::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid rgb(255 255 255 / .22) }
 
   /* Controller and diagram */
   .board { background: radial-gradient(130% 120% at 50% 0, #1a2a26, #0c1413 62%) }
@@ -86,7 +91,7 @@
 <section id="aiming" class="phone" data-say="Weapon raised" data-main="Fire" data-second="Target" data-aim="Aim" data-status="Items" data-map="Map" data-lit="aim main second"></section>
 <section id="menus" class="phone" data-say="In a menu" data-main="OK" data-second="Back" data-status="Items" data-map="Map" data-lit="main second"></section>
 <script>
-  for (const s of document.querySelectorAll('.phone')) {
+  for (const s of document.querySelectorAll('.phone[data-say]')) {
     s.append(document.getElementById('phone').content.cloneNode(true)); s.querySelector('.say').textContent = s.dataset.say
     if (s.id == 'aiming') s.querySelector('.knob').style.transform = 'translate(24px, -20px)'
     if (s.id == 'walking') s.querySelector('.knob').style.transform = 'translateY(-34px)'
@@ -97,6 +102,9 @@
     }
   }
 </script>
+
+<section id="device" class="phone"><div class="body"><img class="shot" src="shot.png" alt=""><div class="island"></div></div></section>
+<section id="window"><img class="shot" src="shot.png" alt=""></section>
 
 <section id="controller" class="frame board"><svg viewBox="0 -14 900 440" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4745"/><stop offset="1" stop-color="#1d2625"/></linearGradient></defs>

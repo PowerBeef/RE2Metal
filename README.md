@@ -11,6 +11,15 @@
 </p>
 
 <p align="center">
+  <img src="docs/images/screen-iphone.webp" width="900" alt="Leon in the burning street at the start of the game, running on an iPhone. The stick is on the left, Aim, Run and Action are on the right, Items, Map and Pause at the top.">
+</p>
+<p align="center">
+  <img src="docs/images/screen-leon.webp" width="49%" alt="The Mac app: Leon beside the statues in the police station.">
+  <img src="docs/images/screen-claire.webp" width="49%" alt="The Mac app: Claire among the shelves of the police archive.">
+</p>
+<p align="center"><sub>RE2Metal on an iPhone and on a Mac. The game shown is © CAPCOM CO., LTD. 1998, 1999.</sub></p>
+
+<p align="center">
   <a href="#three-steps">Three steps</a> ·
   <a href="#what-you-get">What you get</a> ·
   <a href="#controls">Controls</a> ·
@@ -19,7 +28,7 @@
 </p>
 
 > [!IMPORTANT]
-> **This project contains no part of the game.** You need your own copy of *Resident Evil 2* from
+> **This project contains no game files.** You need your own copy of *Resident Evil 2* from
 > [GOG](https://www.gog.com/game/resident_evil_2). RE2Metal Builder turns it into the apps on your own Mac.
 
 ## Three steps
@@ -99,6 +108,11 @@ The prepared game stays in `~/Library/Application Support/RE2Metal Builder`, abo
 - **Aim** stays up after a tap; tap again to lower the weapon. Or hold it and slide your thumb onto *Fire*.
 - **The game aims for you.** It turns to the nearest enemy by itself, and *Target* switches to the next one.
 - **Connect a controller** and the buttons step aside, even in the middle of a game. Tap the screen to get them back.
+
+<p align="center">
+  <img src="docs/images/screen-select.webp" width="900" alt="The selection screen on iPhone: Leon and Claire side by side, Claire chosen, with what she carries below. The stick and the OK button lie beside it.">
+</p>
+<p align="center"><sub>The selection screen takes the same controls as the game. Pictures © CAPCOM CO., LTD.</sub></p>
 
 ### Controller
 
@@ -228,6 +242,9 @@ BUNDLE_ID = com.yourname.re2metal
 ## Legal
 
 *Resident Evil 2* is the property of Capcom. This project is not connected with, or endorsed by, Capcom or GOG.
+The four screenshots of the game on this page are © CAPCOM CO., LTD. They are here only to show the port at work, and
+the licence below does not cover them.
+
 Its own code is under the [MIT licence](LICENSE); that licence gives no rights to the game.
 
 The folders `GameData/` and `generated/`, and **any game app you build**, contain Capcom's work. They are for your own
