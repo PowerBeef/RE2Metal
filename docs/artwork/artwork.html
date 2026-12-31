@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- The README's pictures. docs/artwork/render.sh turns each section into a file in docs/images.
+     Nothing here is from the game, and nothing may be: the README is public. -->
+<meta charset="utf-8">
+<style>
+  :root { --fine: #73ed99; --action: #218054; --paper: #e6dbc2; --ink: #211c1a; --night: #0b1211; --line: rgb(255 255 255 / .16); --soft: rgb(235 242 238 / .66) }
+  * { box-sizing: border-box; margin: 0 }
+  html, body { background: transparent }
+  body { font: 15px/1.4 -apple-system, "SF Pro Text", sans-serif; color: #fff; -webkit-font-smoothing: antialiased }
+  section { display: none; position: relative; width: 900px; overflow: hidden }
+  section:target { display: block }
+  .typed { font-family: "American Typewriter"; font-weight: 400 }
+  .room { position: absolute; inset: 0; background: url(night.jpg) }
+  .frame { border-radius: 18px }
+  .frame::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid var(--line); pointer-events: none }
+  .label { font-weight: 600; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--soft) }
+
+  /* Title */
+  #hero { height: 420px }
+  #hero .room { background-size: 1000px auto; background-position: 0 -96px }
+  #hero .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(4 8 8 / .10) 30%, rgb(4 8 8 / .55) 66%, rgb(4 8 8 / .42)), linear-gradient(0deg, rgb(4 8 8 / .55), transparent 34%) }
+  #hero .words { position: absolute; right: 20px; top: 98px; width: 336px }
+  #hero h1 { font: 400 60px/1 "American Typewriter"; letter-spacing: -1px; white-space: nowrap; text-shadow: 0 3px 16px rgb(0 0 0 / .8) }
+  #hero p { font-size: 18.5px; line-height: 1.42; margin-top: 18px; color: rgb(240 245 242 / .86); text-shadow: 0 1px 8px rgb(0 0 0 / .9) }
+  #hero .pulse { position: absolute; left: 0; right: 0; bottom: 14px }
+  .pills { display: flex; gap: 6px; margin-top: 22px }
+  .pills span { font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 99px; background: rgb(190 215 205 / .13); border: 1px solid rgb(255 255 255 / .22); backdrop-filter: blur(9px) }
+
+  /* Download */
+  #button { width: 330px; height: 66px; padding: 5px }
+  #button div { height: 56px; border-radius: 99px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 18px; font-weight: 600;
+    background: linear-gradient(#2c9a67, #1d7049); border: 1px solid rgb(255 255 255 / .28); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 2px 4px rgb(0 0 0 / .3) }
+
+  /* Phone */
+  .phone { height: 432px; width: 904px; padding: 15px }
+  .phone .body { position: relative; width: 874px; height: 402px; border-radius: 58px; background: #000; overflow: hidden; box-shadow: 0 0 0 5px #15191b, 0 0 0 7px #4d565a, 0 0 0 12px #1c2123 }
+  .phone .picture { position: absolute; left: 169px; width: 536px; height: 402px; background: url(dawn.jpg) -8px 0 / auto 402px }
+  .phone .island { position: absolute; left: 13px; top: 140px; width: 36px; height: 122px; border-radius: 20px; background: #0b0c0d; border: 1px solid #1a1c1e }
+  .phone .c { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); background: rgb(0 0 0 / .52); border: 1.5px solid rgb(255 255 255 / .55); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; letter-spacing: .3px; text-shadow: 0 1px 3px #000 }
+  .phone .main { font-size: 17px } .phone .lit { background: rgb(20 96 61 / .86); border-color: var(--fine) }
+  .phone .stick { background: rgb(255 255 255 / .07); border-color: rgb(255 255 255 / .4) }
+  .phone .knob { width: 58px; height: 58px; border-radius: 50%; background: rgb(255 255 255 / .42) }
+  .phone .say { position: absolute; left: 169px; width: 536px; bottom: 22px; text-align: center; font: 400 22px "American Typewriter"; text-shadow: 0 2px 8px #000, 0 0 3px #000; padding-right: 120px }
+
+  /* Controller and diagram */
+  .board { background: radial-gradient(130% 120% at 50% 0, #1a2a26, #0c1413 62%) }
+  #controller { height: 440px }
+  #controller svg { position: absolute; inset: 0 }
+  #controller text { fill: #fff; font: 600 17px -apple-system, "Helvetica Neue", sans-serif } #controller tspan, #controller .k { fill: var(--fine); font-weight: 700; font-size: 14px; letter-spacing: .4px }
+  #pipeline { height: 452px }
+  #pipeline .slot { position: absolute; left: 28px; width: 132px; height: 104px; border-radius: 12px; background: linear-gradient(#0a0f24, #141f4a); border: 1px solid #5d678a; box-shadow: inset 0 5px 10px rgb(0 0 0 / .7); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 10px; font-weight: 600; font-size: 14px }
+  #pipeline .page { position: absolute; left: 292px; width: 262px; height: 84px; border-radius: 4px; background: linear-gradient(#e9dfc7, #d8cbab); color: var(--ink); box-shadow: 0 5px 12px rgb(0 0 0 / .5); padding: 14px 16px; font: 400 15px/1.35 "American Typewriter" }
+  #pipeline .page b { font-weight: 600; font-size: 17px; display: block; margin-bottom: 2px }
+  #pipeline .app { position: absolute; right: 28px; top: 100px; width: 190px; height: 252px; border-radius: 24px; background: rgb(170 210 195 / .12); border: 1px solid rgb(255 255 255 / .24); text-align: center; padding-top: 26px }
+  #pipeline .app img { width: 104px; border-radius: 24px; box-shadow: 0 6px 16px rgb(0 0 0 / .5) }
+  #pipeline .app b { display: block; font: 400 23px "American Typewriter"; margin-top: 12px } #pipeline .app span { color: var(--soft); font-size: 14px }
+  #pipeline svg { position: absolute; inset: 0 }
+  #pipeline .label { position: absolute; top: 26px }
+</style>
+
+<section id="hero" class="frame">
+  <div class="room"></div><div class="shade"></div>
+  <img class="pulse" src="../images/heartbeat.svg" alt="">
+  <div class="words">
+    <h1>RE2Metal</h1>
+    <p>The 1999 PC version of Resident&nbsp;Evil&nbsp;2, native on Mac, iPhone and iPad.</p>
+    <div class="pills"><span>Apple silicon</span><span>Metal 4.1</span><span>macOS 27</span><span>iOS 27</span></div>
+  </div>
+</section>
+
+<section id="button"><div>
+  <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3v11M6 10l5 5 5-5M3 19h16"/></svg>
+  Download RE2Metal Builder</div></section>
+
+<!-- The places are those of PlayLayout in app/iOS/TouchControls.swift on an iPhone of 874 x 402 points. -->
+<template id="phone"><div class="body"><div class="picture"></div><div class="island"></div><div class="say"></div>
+  <div class="c stick" style="left:95px;top:315px;width:132px;height:132px"><div class="knob"></div></div>
+  <div class="c" style="left:80px;top:39px;width:50px;height:50px;font-size:12px" data-b="status"></div>
+  <div class="c" style="left:140px;top:39px;width:50px;height:50px;font-size:12px" data-b="map"></div>
+  <div class="c" style="left:774px;top:39px;width:50px;height:50px" data-b="pause"><svg width="16" height="18"><path d="M3 1v16M13 1v16" stroke="#fff" stroke-width="5"/></svg></div>
+  <div class="c main" style="left:774px;top:319px;width:92px;height:92px" data-b="main"></div>
+  <div class="c" style="left:760px;top:222px;width:72px;height:72px" data-b="aim"></div>
+  <div class="c" style="left:676px;top:316px;width:72px;height:72px" data-b="second"></div>
+</div></template>
+<section id="walking" class="phone" data-say="Walking" data-main="Action" data-second="Run" data-aim="Aim" data-status="Items" data-map="Map"></section>
+<section id="aiming" class="phone" data-say="Weapon raised" data-main="Fire" data-second="Target" data-aim="Aim" data-status="Items" data-map="Map" data-lit="aim main second"></section>
+<section id="menus" class="phone" data-say="In a menu" data-main="OK" data-second="Back" data-status="Items" data-map="Map" data-lit="main second"></section>
+<script>
+  for (const s of document.querySelectorAll('.phone')) {
+    s.append(document.getElementById('phone').content.cloneNode(true)); s.querySelector('.say').textContent = s.dataset.say
+    if (s.id == 'aiming') s.querySelector('.knob').style.transform = 'translate(24px, -20px)'
+    if (s.id == 'walking') s.querySelector('.knob').style.transform = 'translateY(-34px)'
+    for (const b of s.querySelectorAll('[data-b]')) {
+      const word = s.dataset[b.dataset.b]
+      if (b.dataset.b != 'pause') { if (word) b.textContent = word; else b.remove() }
+      if ((s.dataset.lit || '').split(' ').includes(b.dataset.b)) b.classList.add('lit')
+    }
+  }
+</script>
+
+<section id="controller" class="frame board"><svg viewBox="0 -14 900 440" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4745"/><stop offset="1" stop-color="#1d2625"/></linearGradient></defs>
+  <g stroke="#6d7d79" stroke-width="2">
+    <path fill="#28322f" d="M300 118C304 88 326 76 352 78C370 79 380 88 382 104M600 118C596 88 574 76 548 78C530 79 520 88 518 104"/>
+    <path fill="#33403d" d="M286 134C300 112 330 104 372 104H384L380 122H290ZM614 134C600 112 570 104 528 104H516L520 122H610Z"/>
+    <path fill="url(#g)" d="M312 116C346 106 382 116 408 120H492C518 116 554 106 588 116C628 128 644 186 658 256C672 330 656 372 624 376C592 379 572 346 546 318C532 304 518 300 498 300H402C382 300 368 304 354 318C328 346 308 379 276 376C244 372 228 330 242 256C256 186 272 128 312 116Z"/>
+  </g>
+  <g stroke="#7f918c" stroke-width="2" fill="#121918"><circle cx="334" cy="178" r="34"/><circle cx="334" cy="178" r="21" fill="#2b3633"/><circle cx="508" cy="250" r="30"/><circle cx="508" cy="250" r="18" fill="#2b3633"/>
+    <path d="M382 222h20v18h18v20h-18v18h-20v-18h-18v-20h18z"/><circle cx="566" cy="146" r="15"/><circle cx="566" cy="210" r="15"/><circle cx="534" cy="178" r="15"/><circle cx="598" cy="178" r="15"/><circle cx="420" cy="172" r="8"/><circle cx="480" cy="172" r="8"/></g>
+  <g font-size="14" text-anchor="middle"><text class="k" x="566" y="151">Y</text><text class="k" x="566" y="215">A</text><text class="k" x="534" y="183">X</text><text class="k" x="598" y="183">B</text></g>
+  <g stroke="#73ed99" stroke-width="1.6" opacity=".85">
+    <path d="M206 60H300L344 86"/><path d="M206 110H272L300 121"/><path d="M206 178H298"/><path d="M206 246H362"/><path d="M420 164V38"/>
+    <path d="M694 60H600L556 86"/><path d="M694 110H628L600 121"/><path d="M694 156H622L581 148"/><path d="M694 204H640L612 185"/><path d="M694 252H640L579 216"/><path d="M480 164V38"/>
+  </g>
+  <g text-anchor="end"><text x="196" y="66">Raise weapon &#160;<tspan>LT</tspan></text><text x="196" y="116">Map &#160;<tspan>LB</tspan></text><text x="196" y="184">Move &#160;<tspan>STICK</tspan></text>
+    <text x="196" y="252">Move &#160;<tspan>D-PAD</tspan></text><text x="410" y="36">Game’s options &#160;<tspan>VIEW</tspan></text></g>
+  <g><text x="490" y="36"><tspan>MENU</tspan> &#160;Pause</text><text x="704" y="66"><tspan>RT</tspan> &#160;Fire</text><text x="704" y="116"><tspan>RB</tspan> &#160;Raise weapon</text>
+    <text x="704" y="162"><tspan>Y</tspan> &#160;Inventory</text><text x="704" y="210"><tspan>B, X</tspan> &#160;Run, cancel</text><text x="704" y="258"><tspan>A</tspan> &#160;Action, confirm,</text><text x="726" y="280">fire when raised</text></g>
+</svg></section>
+
+<section id="pipeline" class="frame board">
+  <div class="label" style="left:28px">Your copy</div><div class="label" style="left:292px">On your Mac</div><div class="label" style="right:28px;width:190px;text-align:center">Your app</div>
+  <svg viewBox="0 0 900 452" fill="none" stroke="#73ed99" stroke-width="2" stroke-linecap="round">
+    <path d="M160 126C220 126 226 98 284 98"/><path d="M160 250C220 250 226 194 284 194"/><path d="M160 250C220 250 226 290 284 290"/>
+    <path d="M554 98C610 98 620 178 674 178"/><path d="M554 194C606 194 620 212 674 212"/><path d="M554 290C606 290 620 246 674 246"/><path d="M554 386C612 386 620 280 674 280" stroke="#e6dbc2" stroke-dasharray="2 7"/>
+    <g fill="#73ed99" stroke="none"><circle cx="286" cy="98" r="4"/><circle cx="286" cy="194" r="4"/><circle cx="286" cy="290" r="4"/><circle cx="676" cy="178" r="4"/><circle cx="676" cy="212" r="4"/><circle cx="676" cy="246" r="4"/></g><circle cx="676" cy="280" r="4" fill="#e6dbc2" stroke="none"/>
+  </svg>
+  <div class="slot" style="top:74px"><svg width="46" height="46" viewBox="0 0 46 46" style="position:static;margin-bottom:8px"><circle cx="23" cy="23" r="20" fill="#d6dae3"/><circle cx="23" cy="23" r="7" fill="#10183a"/><circle cx="23" cy="23" r="2.6" fill="#d6dae3"/></svg>2 programs</div>
+  <div class="slot" style="top:198px"><svg width="46" height="46" viewBox="0 0 46 46" fill="#d6dae3" style="position:static;margin-bottom:8px"><path d="M23 3L41 12L23 21L5 12Z"/><path d="M4 15L21.5 24V43L4 34ZM42 15L24.500 24V43L42 34Z" opacity=".82"/></svg>Game data</div>
+  <div class="page" style="top:56px"><b>Translated</b>Windows code to C to arm64</div>
+  <div class="page" style="top:152px"><b>Converted</b>26 movies to H.264</div>
+  <div class="page" style="top:248px"><b>Copied</b>rooms, sound, menu pictures</div>
+  <div class="page" style="top:344px;background:linear-gradient(#24483a,#1a372c);color:#eaf5ef"><b>Added by this project</b>Metal, sound, input, saves</div>
+  <div class="app"><img src="../../app/Shared/AppIcon.icon/Assets/typewriter.png" alt=""><b>RE2Metal</b><span>Mac, iPhone, iPad</span></div>
+</section>

@@ -17,6 +17,9 @@ setup_resident_evil_2*
 /build/
 /DerivedData/
 *.xcodeproj/
+# The Builder's project is committed, so that nothing but Xcode is needed to open it.
+!/builder/*.xcodeproj/
+xcuserdata/
 *.xcworkspace/
 /.venv/
 __pycache__/

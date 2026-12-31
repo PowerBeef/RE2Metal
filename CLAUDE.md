@@ -17,7 +17,10 @@ tools/convert.py --only-code   # translate the programs again: after changing to
 tools/convert.py --only-art    # make the start screen's pictures again: after changing tools/art.py
 tools/build.sh mac             # build/RE2Metal.app; the log is build/mac.log
 tools/build.sh iphone          # generates the project and opens it in Xcode
+tools/build.sh iphone <UDID>   # builds and installs on that device without opening Xcode (TEAM, APP_ID)
 tools/build.sh cli             # build/re2cli, the test runner (needs cmake and ninja)
+tools/build.sh builder         # build/RE2Metal Builder.app, which does all of this in a window
+tools/release.sh               # the signed and notarized download, build/release/RE2Metal-Builder.zip (maintainer only)
 ```
 
 The iPhone app from the command line, for the simulator (for a device: `generic/platform=iOS`, with the team in `app/Local.xcconfig`):
@@ -42,6 +45,7 @@ Times are game seconds. The actions and environment variables are listed at the 
 `re2cli` covers `runtime/` and the translator, not the apps. For those:
 
 - Running the Mac app uses the player's real saves and settings. `CFFIXED_USER_HOME` moves the saves but not the settings; to separate those, run a copy with another bundle identifier.
+- The Builder takes `-workspace <folder>` and `-applications <folder>` (also `-forMac`, `-forPhone`, `-phone`, `-team`, `-appID`) as arguments, so that a test touches neither the player's prepared game nor `/Applications`. The arguments do not separate its settings: for that, run a copy with another bundle identifier. `RE2_BUILDER_TOOLS` replaces the list of folders it looks for tools in. With a folder of make-believe `xcrun`, `xcodebuild` or `brew` scripts in front, missing tools, phones and failures can be played through without any.
 - The iOS Simulator has no Metal 4, so the game's picture is black there; menus, touch and game logic work. It also reports a gamepad of its own, so the app starts in controller mode until the screen is tapped.
 
 ## Architecture
@@ -73,10 +77,26 @@ Times are game seconds. The actions and environment variables are listed at the 
 - `InputHub` turns controllers, touch, keyboard and mouse into either menu moves or the game's gamepad word, and decides whether touch or a controller is in use. In the game, controllers are read directly on the game's thread (`gamepad::read`), not through the app.
 - `GameLook` draws the menus from the player's own art, on the game's 320 × 240 dots and in the same rectangle as the game's 4:3 picture.
 
+### RE2Metal Builder
+
+`builder/` is a Mac app for players who do not want the Terminal. It has no build logic of its own: it runs `tools/convert.py` and `tools/build.sh` in a folder in Application Support, on the copy of this project that travels inside it (`builder/embed.sh` puts it there at build time).
+
+- **It reads what the tools print.** The `==> …` lines, `7 of 26 movies` and `… functions` of the converter, the `CompileC` lines in Xcode's log and the `error: …` texts drive the progress (`Builder.follow`, `Builder.build`) and the explanations (`Trouble` in `Step.swift`). Whoever changes such a line in `tools/` has to look there too.
+- `Builder` is the only model; the views only show it. `Tool` runs programs in a process group of their own, so that *Stop* ends everything they started. Work that follows a stopped build must not run in the cancelled task, or its tools are stopped as well.
+- `conversion.json` records that a conversion is complete and which version of the converter made it. If `tools/` or `config/` has changed since, the next build translates again.
+- Its Xcode project is committed, unlike the one of the apps, because players open it before they have XcodeGen. It takes in every file under `Sources` and `Resources` by itself.
+
+### README and releases
+
+- The README's pictures are in `docs/images`. `docs/artwork/render.sh` makes most of them from `artwork.html` with Google Chrome and `cwebp`/`img2webp`; the slots and the heartbeat are hand-written SVG, and `builder.webp` is a film of a real run of the Builder. The film leaves out the states in which the Builder shows pictures from the player's copy.
+- The touch and controller pictures repeat `PlayLayout` (`app/iOS/TouchControls.swift`) and `gamepad.mm`. Change them together.
+- A release: commit and push, run `tools/release.sh`, then `gh release create vX.Y build/release/RE2Metal-Builder.zip`. The README links to the latest release by that file name. Versions: `MARKETING_VERSION` in the Builder's project and in `app/project.yml`.
+
 ## Settled decisions
 
 - iPhone and iPad: landscape only. Keyboard and mouse: Mac only. Controllers: native (GameController) on both.
 - The selection screen and the pause menu take the game's own controls (stick or arrows, action, cancel); on iPhone their rows and pictures do not react to taps. Options is an ordinary list for touch and mouse that can also be set with a controller.
 - The touch stick must not cover the picture. The buttons form a fan around the thumb, and their labels follow `Situation`.
 - While touch is in use, the game aims by itself in both modes. A controller restores the original behaviour, switching live when it is connected or disconnected. The Mac never forces auto-aim.
+- The Builder looks like the quiet room with the typewriter: one picture, night that turns to morning with the progress, Liquid Glass panels on it, and only the main button tinted. Pictures from the game appear in it only after the player's copy was converted.
 - The app icon is the typewriter, generated for this project. No icon or picture may come from the game.

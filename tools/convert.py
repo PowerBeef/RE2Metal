@@ -33,6 +33,11 @@ def step(message):
     print(f"==> {message}", flush=True)
 
 
+def count(done, total, what):
+    """How far a long step is: one line that changes in a terminal, a line each time for a program that reads along."""
+    print(f"    {done} of {total} {what}", end="\r" if sys.stdout.isatty() and done < total else "\n", flush=True)
+
+
 def child(folder, name):
     """Case-insensitive lookup; copies made on other systems vary in case."""
     return next((p for p in folder.iterdir() if p.name.lower() == name.lower()), None) if folder.is_dir() else None
@@ -61,7 +66,7 @@ def use_private_python():
 
 def find_source(given):
     if given:
-        p = Path(given).expanduser().resolve()
+        p = Path(given).expanduser().absolute()  # not resolve(): the .bin lies next to the link
         if not p.exists():
             fail(f"{p} does not exist")
         return p
@@ -123,10 +128,13 @@ def convert_movies(out):
         fail(f"no movies found in {out}")
     # Each encoder is itself multithreaded, so a few at a time keeps the computer usable.
     with ThreadPoolExecutor(max(2, (os.cpu_count() or 4) // 4)) as pool:
-        problems = [p for p in pool.map(convert_movie, movies) if p]
+        problems = []
+        for i, problem in enumerate(pool.map(convert_movie, movies), 1):
+            count(i, len(movies), "movies")
+            if problem:
+                problems.append(problem)
     if problems:
         fail("some movies could not be converted:\n  " + "\n  ".join(problems))
-    print(f"    {len(movies)} movies")
 
 
 def prepare_art(out):

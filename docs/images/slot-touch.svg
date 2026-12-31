@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 128" width="160" height="128">
+<defs>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f24"/><stop offset="1" stop-color="#141f4a"/></linearGradient>
+<linearGradient id="e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4260"/><stop offset="1" stop-color="#7d86a8"/></linearGradient>
+<linearGradient id="i" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#a3a8b5"/></linearGradient>
+<linearGradient id="s" x1="0" y1="28" x2="0" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#a3a8b5"/></linearGradient>
+<linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="158" height="126" rx="14" fill="url(#b)"/>
+<path d="M1 15A14 14 0 0 1 15 1H145A14 14 0 0 1 159 15V22H1Z" fill="url(#d)"/>
+<rect x="1" y="1" width="158" height="126" rx="14" fill="none" stroke="url(#e)" stroke-width="1.5"/>
+<g fill="none" stroke="url(#s)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M72 92C64 84 58 77 54 70C51 65 57 60 62 65L69 72V41C69 33 80 33 80 41V58C80 52 90 52 90 58V62C90 56 100 57 100 63V67C100 62 109 62 109 68V80C109 92 102 99 92 99H84C79 99 75 96 72 92Z"/><path d="M59 47A17 17 0 1 1 91 44" stroke="#34e08c"/></g>
+</svg>
