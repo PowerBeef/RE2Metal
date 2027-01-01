@@ -58,6 +58,9 @@ final class GameSession {
     @ObservationIgnored private var pausedByItself = false
     @ObservationIgnored private var hasBeenActive = false
     @ObservationIgnored private var awake: NSObjectProtocol?
+    #if os(macOS)
+    @ObservationIgnored private lazy var fullScreen = FullScreen(settings: settings)
+    #endif
 
     static let data = Bundle.main.resourceURL!.appending(path: "GameData")
     #if os(macOS)
@@ -77,10 +80,12 @@ final class GameSession {
             guard let self else { return }
             if running == nil { showsOptions.toggle() } else { togglePause() }
         }
-        settings.onChange = { [weak self] in self?.applyVibration() }
+        settings.onChange = { [weak self] in self?.settingsChanged() }
         applyVibration()
         refreshSaves()
         #if os(macOS)
+        surface.onWindow = { [weak self] in self?.fullScreen.manage($0) }
+        surface.onFullScreen = { [weak self] in self?.settings.fullScreen.toggle() }
         let center = NotificationCenter.default
         center.addObserver(forName: NSApplication.didResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.pauseByItself() }
@@ -97,6 +102,12 @@ final class GameSession {
         }
     }
 
+    private func settingsChanged() {
+        applyVibration()
+        #if os(macOS)
+        fullScreen.apply()
+        #endif
+    }
     private func applyVibration() { input.rumble.isOn = settings.haptics }
 
     // MARK: Playing

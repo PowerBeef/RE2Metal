@@ -7,6 +7,8 @@ import SwiftUI
 final class SurfaceView: NSView {
     let metalLayer = CAMetalLayer()
     weak var input: InputHub?
+    var onWindow: (NSWindow) -> Void = { _ in }
+    var onFullScreen: () -> Void = {}
 
     override init(frame: NSRect) {
         super.init(frame: frame)
@@ -27,6 +29,7 @@ final class SurfaceView: NSView {
         window.collectionBehavior.insert(.fullScreenPrimary)
         window.makeFirstResponder(self)
         updateSize()
+        onWindow(window)
     }
     override func layout() { super.layout(); updateSize() }
     override func viewDidEndLiveResize() { super.viewDidEndLiveResize(); updateSize() }
@@ -43,6 +46,8 @@ final class SurfaceView: NSView {
     override func keyDown(with event: NSEvent) {
         NSCursor.setHiddenUntilMouseMoves(true)
         if event.isARepeat { return }
+        // Globe-F, as everywhere on the Mac. The menu can only show one shortcut and has Control-Command-F.
+        if event.modifierFlags.contains(.function), event.charactersIgnoringModifiers?.lowercased() == "f" { return onFullScreen() }
         if !handle(event, down: true) { super.keyDown(with: event) }
     }
     override func keyUp(with event: NSEvent) { if !handle(event, down: false) { super.keyUp(with: event) } }

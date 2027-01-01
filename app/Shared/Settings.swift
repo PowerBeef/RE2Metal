@@ -19,6 +19,9 @@ final class GameSettings {
     var detail: Detail { didSet { save(detail.rawValue, "detail") } }
     var smoothTextures: Bool { didSet { save(smoothTextures, "smoothTextures") } }
     var fillsScreen: Bool { didSet { save(fillsScreen, "fillsScreen") } }
+    #if os(macOS)
+    var fullScreen: Bool { didSet { save(fullScreen, "fullScreen") } }
+    #endif
     var brightness: Double { didSet { save(brightness, "brightness") } }
     var volume: Double { didSet { save(volume, "volume") } }
     var touchOpacity: Double { didSet { save(touchOpacity, "touchOpacity") } }
@@ -29,10 +32,13 @@ final class GameSettings {
 
     init() {
         let d = UserDefaults.standard
-        d.register(defaults: ["smoothTextures": true, "brightness": 1.0, "volume": 1.0, "touchOpacity": 0.7, "haptics": true])
+        d.register(defaults: ["fullScreen": true, "smoothTextures": true, "brightness": 1.0, "volume": 1.0, "touchOpacity": 0.7, "haptics": true])
         detail = Detail(rawValue: d.integer(forKey: "detail")) ?? .display
         smoothTextures = d.bool(forKey: "smoothTextures")
         fillsScreen = d.bool(forKey: "fillsScreen")
+        #if os(macOS)
+        fullScreen = d.bool(forKey: "fullScreen")
+        #endif
         brightness = d.double(forKey: "brightness")
         volume = d.double(forKey: "volume")
         touchOpacity = d.double(forKey: "touchOpacity")

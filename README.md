@@ -131,7 +131,7 @@ vibrate. To swap buttons, use *Game Controllers* in the system settings.
 | **Action, confirm** | <kbd>Space</kbd>, <kbd>Return</kbd> or click | **Fire** | click or <kbd>Space</kbd> |
 | **Run, cancel** | <kbd>⇧</kbd> | **Inventory** | <kbd>Tab</kbd> |
 | **Map** | <kbd>M</kbd> | **Game's options** | <kbd>O</kbd> |
-| **Pause** | <kbd>Esc</kbd> | | |
+| **Pause** | <kbd>Esc</kbd> | **Full screen on or off** | <kbd>⌃</kbd> <kbd>⌘</kbd> <kbd>F</kbd> or <kbd>🌐︎</kbd> <kbd>F</kbd> |
 
 The original layout (<kbd>C</kbd> <kbd>V</kbd> <kbd>X</kbd> <kbd>Z</kbd>) works too, and so does the game's own key
 configuration.
@@ -145,6 +145,9 @@ configuration.
   Mac, the mouse points and a click confirms.
 - **Options** can be set by touch or mouse, or with a controller: up and down choose, left and right change, A switches,
   B closes.
+- **Full screen** is how the game opens on the Mac. To play in a window, switch it off in *Options*, in the *View* menu or
+  with the green button; the next start follows your last choice. The picture keeps its 4:3 shape unless you turn on
+  *Stretch the picture*.
 - **Aiming** with a controller, and on the Mac, is up to you in the Original Mode; the game does it only in its Arrange
   Mode, as in 1999. With touch it does so in both. This changes at once when you connect or disconnect a controller.
 

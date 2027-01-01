@@ -30,7 +30,7 @@ The iPhone app from the command line, for the simulator (for a device: `generic/
   -configuration Release -derivedDataPath build/xcsim -destination "generic/platform=iOS Simulator" build
 ```
 
-`open build/RE2Metal.app --args -play leon` (or `claire`) skips the start screen.
+`open build/RE2Metal.app --args -play leon` (or `claire`) skips the start screen. The Mac app opens in full screen; `-fullScreen NO` keeps it in a window.
 
 ### Testing
 
@@ -75,6 +75,7 @@ Times are game seconds. The actions and environment variables are listed at the 
 
 - `GameSession` owns the state: which game runs, paused or not, saves, settings.
 - `InputHub` turns controllers, touch, keyboard and mouse into either menu moves or the game's gamepad word, and decides whether touch or a controller is in use. In the game, controllers are read directly on the game's thread (`gamepad::read`), not through the app.
+- `FullScreen` (Mac) keeps the window and `GameSettings.fullScreen` in step, whichever of the switch in the options, the View menu, the shortcuts or the green button changed it. AppKit ignores a request while a sheet is attached or an animation runs, so it looks again afterwards.
 - `GameLook` draws the menus from the player's own art, on the game's 320 × 240 dots and in the same rectangle as the game's 4:3 picture.
 
 ### RE2Metal Builder
@@ -94,6 +95,7 @@ Times are game seconds. The actions and environment variables are listed at the 
 
 ## Settled decisions
 
+- The Mac app opens in full screen by default. The choice can be changed in Options and is remembered.
 - iPhone and iPad: landscape only. Keyboard and mouse: Mac only. Controllers: native (GameController) on both.
 - The selection screen and the pause menu take the game's own controls (stick or arrows, action, cancel); on iPhone their rows and pictures do not react to taps. Options is an ordinary list for touch and mouse that can also be set with a controller.
 - The touch stick must not cover the picture. The buttons form a fan around the thumb, and their labels follow `Situation`.

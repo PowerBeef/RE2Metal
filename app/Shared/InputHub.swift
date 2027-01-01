@@ -22,7 +22,9 @@ final class InputHub {
     /// Receives them instead while the options are open.
     @ObservationIgnored var onOptions: ((MenuMove) -> Void)?
     /// Off while a menu of the app is in front. Turning it off lets go of everything.
-    @ObservationIgnored var isPlaying = false { didSet { if isPlaying { spent = touchHeld } else { release() } } }
+    @ObservationIgnored var isPlaying = false { didSet {
+        if isPlaying { spent = touchHeld; hidePointer() } else { release() }
+    } }
     @ObservationIgnored let rumble = Rumble()
     /// What the buttons mean to the game at the moment.
     var situation = GameSituation.menus
@@ -87,13 +89,23 @@ final class InputHub {
         let state = input.capture()
         let pause = state.buttons[.menu]?.pressedInput.isPressed ?? false
         let buttons = Runtime.buttons(of: state)
-        if !usesController, pause || !buttons.isEmpty { usesController = true }
+        if pause || !buttons.isEmpty {
+            hidePointer()
+            if !usesController { usesController = true }
+        }
         if pause, !pauseHeld { onPause() }
         pauseHeld = pause
         let before = controllerHeld
         controllerHeld = buttons
         if !isPlaying { navigate(buttons, before) }
         if Self.direction(buttons) != Self.direction(before) { repeatInOptions(Self.direction(buttons)) }
+    }
+
+    /// Out of the picture until the mouse moves again. Keys do the same in `SurfaceView`.
+    private func hidePointer() {
+        #if os(macOS)
+        NSCursor.setHiddenUntilMouseMoves(true)
+        #endif
     }
 
     private static func direction(_ buttons: PadButtons) -> MenuMove? {

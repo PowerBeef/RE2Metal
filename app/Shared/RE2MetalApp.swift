@@ -46,10 +46,18 @@ struct GameCommands: Commands {
             Divider()
             Button("Show Saved Games in Finder") { session.revealSaves() }
         }
+        CommandGroup(after: .toolbar) {
+            Button(session.settings.fullScreen ? "Exit Full Screen" : "Enter Full Screen") { session.settings.fullScreen.toggle() }
+                .keyboardShortcut("f", modifiers: [.control, .command])
+        }
     }
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        // AppKit adds "Enter Full Screen" to the View menu on some starts and not on others. The app has its own.
+        UserDefaults.standard.register(defaults: ["NSFullScreenMenuItemEverywhere": false])
+    }
     func applicationShouldTerminateAfterLastWindowClosed(_ app: NSApplication) -> Bool { true }
     // The game thread never returns by itself, and a normal exit would tear down
     // memory it is still using. Everything worth keeping is on disk already.

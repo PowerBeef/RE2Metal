@@ -4,6 +4,9 @@ import SwiftUI
 /// The settings in the order of the form, for whoever goes through them with a controller.
 /// The last stop only brings the list of buttons into view.
 enum OptionRow: CaseIterable {
+    #if os(macOS)
+    case fullScreen
+    #endif
     case detail, smoothTextures, fillsScreen, brightness, volume
     #if os(iOS)
     case touchOpacity
@@ -17,6 +20,9 @@ extension GameSettings {
     /// One step to the left or to the right: a tenth of a slider, the next choice, off or on.
     func change(_ row: OptionRow, by step: Int) {
         switch row {
+        #if os(macOS)
+        case .fullScreen: fullScreen = step > 0
+        #endif
         case .detail:
             let all = Detail.allCases, i = all.firstIndex(of: detail)! + step
             if all.indices.contains(i) { detail = all[i] }
@@ -35,6 +41,9 @@ extension GameSettings {
     /// What the confirm button does to it.
     func press(_ row: OptionRow) {
         switch row {
+        #if os(macOS)
+        case .fullScreen: fullScreen.toggle()
+        #endif
         case .detail:
             let all = Detail.allCases
             detail = all[(all.firstIndex(of: detail)! + 1) % all.count]
@@ -56,18 +65,26 @@ struct OptionsForm: View {
     let input: InputHub
     /// Where the controller is, if one is in use.
     var marked: OptionRow?
+    /// Whether the window has to wait for the options to close before it can follow the switch.
+    var fullScreenWaits = false
 
     var body: some View {
         Form {
             Section("Picture") {
+                #if os(macOS)
+                Toggle("Full screen", isOn: $settings.fullScreen).row(.fullScreen, marked)
+                if fullScreenWaits {
+                    Text("This changes when you close the options.").font(.footnote).foregroundStyle(.secondary)
+                }
+                #endif
                 Picker("Sharpness", selection: $settings.detail) {
                     ForEach(GameSettings.Detail.allCases) { Text($0.title).tag($0) }
                 }
                 .row(.detail, marked)
                 Toggle("Smooth textures", isOn: $settings.smoothTextures).row(.smoothTextures, marked)
-                Toggle("Fill the screen", isOn: $settings.fillsScreen).row(.fillsScreen, marked)
+                Toggle("Stretch the picture", isOn: $settings.fillsScreen).row(.fillsScreen, marked)
                 if settings.fillsScreen {
-                    Text("The game is drawn for a 4:3 screen, so filling a wider one stretches it.").font(.footnote).foregroundStyle(.secondary)
+                    Text("The game is drawn for a 4:3 screen. Stretched, it fills a wider one, but everything looks broader.").font(.footnote).foregroundStyle(.secondary)
                 }
                 LabeledContent("Brightness") {
                     Slider(value: $settings.brightness, in: GameSettings.brightnessRange).accessibilityLabel("Brightness")
@@ -161,12 +178,18 @@ struct OptionsSheet: View {
     let settings: GameSettings
     let input: InputHub
     @Environment(\.dismiss) private var dismiss
-    @State private var marked = OptionRow.detail
+    @State private var marked = OptionRow.allCases[0]
+    #if os(macOS)
+    @State private var wasFullScreen: Bool?
+    private var fullScreenWaits: Bool { settings.fullScreen != wasFullScreen ?? settings.fullScreen }
+    #else
+    private let fullScreenWaits = false
+    #endif
 
     var body: some View {
         NavigationStack {
             ScrollViewReader { list in
-                OptionsForm(settings: settings, input: input, marked: input.usesController ? marked : nil)
+                OptionsForm(settings: settings, input: input, marked: input.usesController ? marked : nil, fullScreenWaits: fullScreenWaits)
                     .onChange(of: marked) { withAnimation(.easeOut(duration: 0.2)) { list.scrollTo(marked, anchor: marked == .buttons ? .top : .center) } }
             }
             .navigationTitle("Options")
@@ -185,6 +208,7 @@ struct OptionsSheet: View {
         }
         #if os(macOS)
         .frame(width: 480, height: 560)
+        .onAppear { wasFullScreen = settings.fullScreen }
         // Esc closes what Esc opens. "Done" already has Return.
         .background { Button("Done") { dismiss() }.keyboardShortcut(.cancelAction).opacity(0).accessibilityHidden(true) }
         #else
