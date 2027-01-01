@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="docs/images/hero.webp" width="900" alt="RE2Metal: the 1999 PC version of Resident Evil 2, native on Mac, iPhone and iPad. A dark study at night with a typewriter under a green lamp.">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/images/hero-phone.webp">
+    <img src="docs/images/hero.webp" width="900" alt="RE2Metal: the 1999 PC version of Resident Evil 2, native on Mac, iPhone and iPad. A dark study at night with a typewriter under a green lamp.">
+  </picture>
 </p>
 
 <p align="center">
@@ -11,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/screen-iphone.webp" width="900" alt="Leon in the burning street at the start of the game, running on an iPhone. The stick is on the left, Aim, Run and Action are on the right, Items, Map and Pause at the top.">
+  <img src="docs/images/screen-iphone.webp" width="900" alt="Leon and a zombie in the burning street at the start of the game, on an iPhone. The stick is on the left, Aim, Run and Action are on the right, Items, Map and Pause at the top.">
 </p>
 <p align="center">
   <img src="docs/images/screen-leon.webp" width="49%" alt="The Mac app: Leon beside the statues in the police station.">
@@ -79,45 +82,54 @@ The prepared game stays in `~/Library/Application Support/RE2Metal Builder`, abo
 
 ## What you get
 
+<div align="center">
 <table>
   <tr>
-    <td width="25%" align="center" valign="top"><img src="docs/images/slot-native.svg" width="150" alt=""><br><b>Native code</b><br>The original’s own code, compiled for Apple silicon.</td>
-    <td width="25%" align="center" valign="top"><img src="docs/images/slot-metal.svg" width="150" alt=""><br><b>Metal 4.1</b><br>Far sharper than in 1999, with smooth edges.</td>
-    <td width="25%" align="center" valign="top"><img src="docs/images/slot-stories.svg" width="150" alt=""><br><b>Leon and Claire</b><br>Both stories in one app.</td>
-    <td width="25%" align="center" valign="top"><img src="docs/images/slot-controllers.svg" width="150" alt=""><br><b>Controllers</b><br>Xbox, PlayStation, Nintendo and MFi, with vibration.</td>
+    <td width="50%" align="center" valign="top"><img src="docs/images/slot-native.svg" width="120" alt=""><br><b>Native code</b><br>The game’s own code, compiled for Apple silicon</td>
+    <td width="50%" align="center" valign="top"><img src="docs/images/slot-metal.svg" width="120" alt=""><br><b>Metal 4.1</b><br>Far sharper than in 1999, with smooth edges</td>
   </tr>
   <tr>
-    <td align="center" valign="top"><img src="docs/images/slot-touch.svg" width="150" alt=""><br><b>Made for touch</b><br>Few buttons, and they change with the scene.</td>
-    <td align="center" valign="top"><img src="docs/images/slot-saves.svg" width="150" alt=""><br><b>Your saves</b><br>In the original format, in Finder and Files.</td>
-    <td align="center" valign="top"><img src="docs/images/slot-look.svg" width="150" alt=""><br><b>One look</b><br>A start screen made from the art in your copy.</td>
-    <td align="center" valign="top"><img src="docs/images/slot-private.svg" width="150" alt=""><br><b>Private</b><br>Your copy of the game stays on your own devices.</td>
+    <td width="50%" align="center" valign="top"><img src="docs/images/slot-stories.svg" width="120" alt=""><br><b>Leon and Claire</b><br>Both stories in one app</td>
+    <td width="50%" align="center" valign="top"><img src="docs/images/slot-controllers.svg" width="120" alt=""><br><b>Controllers</b><br>Xbox, PlayStation, Nintendo and MFi, with vibration</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top"><img src="docs/images/slot-touch.svg" width="120" alt=""><br><b>Made for touch</b><br>Few buttons, and they change with the scene</td>
+    <td width="50%" align="center" valign="top"><img src="docs/images/slot-saves.svg" width="120" alt=""><br><b>Your saves</b><br>In the original format, in Finder and Files</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top"><img src="docs/images/slot-look.svg" width="120" alt=""><br><b>One look</b><br>A start screen made from the art in your copy</td>
+    <td width="50%" align="center" valign="top"><img src="docs/images/slot-private.svg" width="120" alt=""><br><b>Private</b><br>Your game stays on your own devices</td>
   </tr>
 </table>
+</div>
 
 ## Controls
 
 ### Touch
 
 <p align="center">
-  <img src="docs/images/touch.webp" width="900" alt="The touch controls on an iPhone in three situations. Walking: Action, Run, Aim, Items and Map. Weapon raised: Fire, Target and Aim. In a menu: OK, Back, Items and Map. The stick is on the left, Pause at the top right.">
+  <img src="docs/images/screen-movie.webp" width="900" alt="A zombie looks over its shoulder in one of the game's movies, on an iPhone. The buttons on the right now read OK and Back.">
 </p>
-<p align="center"><sub>Where the game's picture goes, this drawing shows the room from RE2Metal Builder.</sub></p>
+<p align="center"><sub>In movies and menus, <i>Action</i> and <i>Run</i> become <i>OK</i> and <i>Back</i>. Picture © CAPCOM CO., LTD.</sub></p>
 
-- **The buttons change with the scene.** *Action* turns into *Fire* when the weapon is up, and into *OK* in menus.
+- **The buttons change with the scene.** *Action* turns into *Fire* when the weapon is up, and into *OK* in movies and menus.
 - **Run** by pushing the stick over its edge, or with the button.
 - **Aim** stays up after a tap; tap again to lower the weapon. Or hold it and slide your thumb onto *Fire*.
 - **The game aims for you.** It turns to the nearest enemy by itself, and *Target* switches to the next one.
 - **Connect a controller** and the buttons step aside, even in the middle of a game. Tap the screen to get them back.
 
 <p align="center">
-  <img src="docs/images/screen-select.webp" width="900" alt="The selection screen on iPhone: Leon and Claire side by side, Claire chosen, with what she carries below. The stick and the OK button lie beside it.">
+  <img src="docs/images/screen-select.webp" width="900" alt="The selection screen on an iPhone: Leon and Claire side by side, Leon chosen, with what he carries below. The stick, the OK button and the options lie beside it.">
 </p>
-<p align="center"><sub>The selection screen takes the same controls as the game. Pictures © CAPCOM CO., LTD.</sub></p>
+<p align="center"><sub>The selection screen takes the same controls as the game. Picture © CAPCOM CO., LTD.</sub></p>
 
 ### Controller
 
 <p align="center">
-  <img src="docs/images/controller.webp" width="900" alt="A controller. LT or RB raise the weapon, RT or A fire, A is action and confirm, B or X run and cancel, Y opens the inventory, LB the map, Menu pauses, View opens the game's options. The stick and the D-pad move.">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/images/controller-phone.webp">
+    <img src="docs/images/controller.webp" width="900" alt="A controller. LT or RB raise the weapon, RT or A fire, A is action and confirm, B or X run and cancel, Y opens the inventory, LB the map, Menu pauses, View opens the game's options. The stick and the D-pad move.">
+  </picture>
 </p>
 
 The names are those of an Xbox controller; *Options* in the app shows the ones on yours. Shots and wounds make it
@@ -125,15 +137,20 @@ vibrate. To swap buttons, use *Game Controllers* in the system settings.
 
 ### Keyboard and mouse, on the Mac
 
-| To | press | To | press |
-|---|---|---|---|
-| **Move** | arrows or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> | **Raise weapon** | <kbd>⌥</kbd> or right click |
-| **Action, confirm** | <kbd>Space</kbd>, <kbd>Return</kbd> or click | **Fire** | click or <kbd>Space</kbd> |
-| **Run, cancel** | <kbd>⇧</kbd> | **Inventory** | <kbd>Tab</kbd> |
-| **Map** | <kbd>M</kbd> | **Game's options** | <kbd>O</kbd> |
-| **Pause** | <kbd>Esc</kbd> | **Full screen on or off** | <kbd>⌃</kbd> <kbd>⌘</kbd> <kbd>F</kbd> or <kbd>🌐︎</kbd> <kbd>F</kbd> |
+| To | press |
+|---|---|
+| **Move** | arrows or <kbd>W A S D</kbd> |
+| **Action, confirm** | <kbd>Space</kbd>, <kbd>Return</kbd> or click |
+| **Run, cancel** | <kbd>⇧ Shift</kbd> |
+| **Raise weapon** | <kbd>⌥ Option</kbd> or right click |
+| **Fire** | click or <kbd>Space</kbd>, weapon raised |
+| **Inventory** | <kbd>Tab</kbd> |
+| **Map** | <kbd>M</kbd> |
+| **Pause** | <kbd>Esc</kbd> |
+| **Game’s options** | <kbd>O</kbd> |
+| **Full screen on or off** | <kbd>⌃ ⌘ F</kbd> or <kbd>🌐︎ F</kbd> |
 
-The original layout (<kbd>C</kbd> <kbd>V</kbd> <kbd>X</kbd> <kbd>Z</kbd>) works too, and so does the game's own key
+The original layout (<kbd>C V X Z</kbd>) works too, and so does the game's own key
 configuration.
 
 <details>
@@ -165,7 +182,10 @@ The game's own code writes them, in its original format.
 ## How it works
 
 <p align="center">
-  <img src="docs/images/pipeline.webp" width="900" alt="From your copy to the app: the two programs are translated from Windows code to C and then to arm64, 26 movies are converted to H.264, rooms, sound and menu pictures are copied. This project adds Metal, sound, input and saves.">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/images/pipeline-phone.webp">
+    <img src="docs/images/pipeline.webp" width="900" alt="From your copy to the app: the two programs are translated from Windows code to C and then to arm64, 26 movies are converted to H.264, rooms, sound and menu pictures are copied. This project adds Metal, sound, input and saves.">
+  </picture>
 </p>
 
 The game's two programs are 32-bit Windows code. `tools/recomp` translates every function in them to C, once, on your
@@ -245,7 +265,7 @@ BUNDLE_ID = com.yourname.re2metal
 ## Legal
 
 *Resident Evil 2* is the property of Capcom. This project is not connected with, or endorsed by, Capcom or GOG.
-The four screenshots of the game on this page are © CAPCOM CO., LTD. They are here only to show the port at work, and
+The five screenshots of the game on this page are © CAPCOM CO., LTD. They are here only to show the port at work, and
 the licence below does not cover them.
 
 Its own code is under the [MIT licence](LICENSE); that licence gives no rights to the game.

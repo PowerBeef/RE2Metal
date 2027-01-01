@@ -6,7 +6,7 @@ RE2Metal turns a player's own GOG copy of *Resident Evil 2* (1999, PC) into nati
 
 ## Rules
 
-- **Nothing from the game may be committed, published or uploaded.** `GameData/`, `generated/`, `_local/`, the GOG installer and every built app contain Capcom's work. Git ignores them; check what is staged anyway. Pictures, text or code taken from the game do not belong in the source either: the start screen's art is extracted from the player's copy at conversion (`tools/art.py`). The one exception, decided by the owner, are the four screenshots in the README (`docs/images/screen-*.webp`): real pictures of the app, with Capcom's copyright beside them, and neither the title screen nor Capcom's logo.
+- **Nothing from the game may be committed, published or uploaded.** `GameData/`, `generated/`, `_local/`, the GOG installer and every built app contain Capcom's work. Git ignores them; check what is staged anyway. Pictures, text or code taken from the game do not belong in the source either: the start screen's art is extracted from the player's copy at conversion (`tools/art.py`). The one exception, decided by the owner, are the five screenshots in the README (`docs/images/screen-*.webp`): real pictures of the app, with Capcom's copyright beside them, and neither the title screen nor Capcom's logo. The iPhone ones are the owner's own screenshots from a real iPhone; never replace them with pictures from the simulator or with drawings.
 - Work happens on `main` only: no feature branches, no pull requests.
 
 ## Commands
@@ -89,8 +89,9 @@ Times are game seconds. The actions and environment variables are listed at the 
 
 ### README and releases
 
-- The README's pictures are in `docs/images`. `docs/artwork/render.sh` makes most of them from `artwork.html` with Google Chrome and `cwebp`/`img2webp`; the slots and the heartbeat are hand-written SVG, and `builder.webp` is a film of a real run of the Builder. The film leaves out the states in which the Builder shows pictures from the player's copy. `render.sh device|window <picture> <name>` frames a screenshot.
-- The touch and controller pictures repeat `PlayLayout` (`app/iOS/TouchControls.swift`) and `gamepad.mm`. Change them together.
+- The README's pictures are in `docs/images`. `docs/artwork/render.sh` makes most of them from `artwork.html` with Google Chrome and `cwebp`; the slots and the heartbeat are hand-written SVG, and `builder.webp` is a film of a real run of the Builder. The film leaves out the states in which the Builder shows pictures from the player's copy. `render.sh device|window <picture> <name>` frames a screenshot.
+- It is read on phones as well, in GitHub's app with large text. Tables have two columns at most, and drawings with lettering have a second version for narrow screens (`-phone.webp`, chosen by `<picture>` below 600 points). Look at changes at 320, 390, 440 and 830 points, light and dark.
+- Both controller drawings repeat `gamepad.mm`. Change them together.
 - A release: commit and push, run `tools/release.sh`, then `gh release create vX.Y build/release/RE2Metal-Builder.zip`. The README links to the latest release by that file name. Versions: `MARKETING_VERSION` in the Builder's project and in `app/project.yml`.
 
 ## Settled decisions
