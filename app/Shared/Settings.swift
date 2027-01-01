@@ -24,6 +24,7 @@ final class GameSettings {
     #endif
     var brightness: Double { didSet { save(brightness, "brightness") } }
     var volume: Double { didSet { save(volume, "volume") } }
+    var modernControls: Bool { didSet { save(modernControls, "modernControls") } }
     var touchOpacity: Double { didSet { save(touchOpacity, "touchOpacity") } }
     var haptics: Bool { didSet { save(haptics, "haptics") } }
     var lastGame: Game { didSet { save(lastGame.rawValue, "lastGame") } }
@@ -32,7 +33,7 @@ final class GameSettings {
 
     init() {
         let d = UserDefaults.standard
-        d.register(defaults: ["fullScreen": true, "smoothTextures": true, "brightness": 1.0, "volume": 1.0, "touchOpacity": 0.7, "haptics": true])
+        d.register(defaults: ["fullScreen": true, "smoothTextures": true, "brightness": 1.0, "volume": 1.0, "modernControls": true, "touchOpacity": 0.7, "haptics": true])
         detail = Detail(rawValue: d.integer(forKey: "detail")) ?? .display
         smoothTextures = d.bool(forKey: "smoothTextures")
         fillsScreen = d.bool(forKey: "fillsScreen")
@@ -41,6 +42,7 @@ final class GameSettings {
         #endif
         brightness = d.double(forKey: "brightness")
         volume = d.double(forKey: "volume")
+        modernControls = d.bool(forKey: "modernControls")
         touchOpacity = d.double(forKey: "touchOpacity")
         haptics = d.bool(forKey: "haptics")
         lastGame = Game(rawValue: d.integer(forKey: "lastGame")) ?? .leon
@@ -55,5 +57,6 @@ final class GameSettings {
     private func apply() {
         Runtime.apply(EngineOptions(scale: Int32(detail.rawValue), smooth: ObjCBool(smoothTextures), stretch: ObjCBool(fillsScreen),
                                     brightness: Float(brightness), volume: Float(volume)))
+        Runtime.setModernControls(modernControls)
     }
 }

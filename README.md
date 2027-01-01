@@ -105,6 +105,18 @@ The prepared game stays in `~/Library/Application Support/RE2Metal Builder`, abo
 
 ## Controls
 
+### Modern or original movement
+
+You move as in the later remasters of the series: the character goes where you point on the screen.
+
+- **Push the stick where you want to go,** and the character turns that way and walks.
+- **Push it all the way to run.** On the keyboard, hold <kbd>⇧ Shift</kbd>.
+- **When the camera changes,** keep holding the stick and the character keeps going the same way. Point it somewhere else,
+  and the new picture counts.
+- **With the weapon up,** left and right turn and up and down aim, as in the original.
+- **For the controls of 1999,** switch off *Options › Modern controls*, at any time, even in the middle of a game. Left and
+  right then turn the character, and up walks ahead. The D-pad of a controller always works this way.
+
 ### Touch
 
 <p align="center">
@@ -113,7 +125,7 @@ The prepared game stays in `~/Library/Application Support/RE2Metal Builder`, abo
 <p align="center"><sub>In movies and menus, <i>Action</i> and <i>Run</i> become <i>OK</i> and <i>Back</i>. Picture © CAPCOM CO., LTD.</sub></p>
 
 - **The buttons change with the scene.** *Action* turns into *Fire* when the weapon is up, and into *OK* in movies and menus.
-- **Run** by pushing the stick over its edge, or with the button.
+- **Run** by pushing the stick over its edge (with the original controls, only ahead), or with the button.
 - **Aim** stays up after a tap; tap again to lower the weapon. Or hold it and slide your thumb onto *Fire*.
 - **The game aims for you.** It turns to the nearest enemy by itself, and *Target* switches to the next one.
 - **Connect a controller** and the buttons step aside, even in the middle of a game. Tap the screen to get them back.

@@ -117,7 +117,8 @@ static int key_code(const std::string &name) {
 // of words, after which the clock stops until the next line. A number waits that
 // many game seconds, KEY taps, KEY+ and KEY- hold and release, shot=<png> saves
 // the picture, dump=<file> the program's memory from 400000, <hex>=<hex> writes a byte of guest memory,
-// AUTOAIM+ and AUTOAIM- switch what touch switches, end quits.
+// AUTOAIM+ and AUTOAIM- switch what touch switches, MODERN+ and MODERN- the modern controls, TOUCH=x,y
+// points the stick drawn for touch (y up), end quits.
 static void run_control(const std::string &path) {
     auto wait = [](double t) { for (uint32_t end = plat::milliseconds() + (uint32_t)(t * 1000); (int32_t)(end - plat::milliseconds()) > 0;) usleep(500); };
     std::streamoff at_byte = 0;
@@ -132,6 +133,8 @@ static void run_control(const std::string &path) {
             size_t eq = w.find('=');
             if (w.rfind("CON.", 0) == 0) { fake_word(w.substr(4)); continue; }
             if (w == "AUTOAIM+" || w == "AUTOAIM-") { gamepad::set_auto_aim(w.back() == '+'); continue; }
+            if (w == "MODERN+" || w == "MODERN-") { gamepad::set_modern(w.back() == '+'); continue; }
+            if (gamepad::Stick to; sscanf(w.c_str(), "TOUCH=%f,%f", &to.x, &to.y) == 2) { gamepad::point(to); continue; }
             if (w == "end") _exit(0);
             if (w.rfind("shot=", 0) == 0) {
                 std::string png = w.substr(5);

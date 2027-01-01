@@ -140,8 +140,8 @@ final class InputHub {
 
     // MARK: Touch, keyboard and mouse
 
-    /// Replaces what one device is holding down.
-    func hold(_ buttons: PadButtons, from source: PadSource) {
+    /// Replaces what one device is holding down. `stick` is the one drawn for touch, 1 at its edge, y down.
+    func hold(_ buttons: PadButtons, stick: CGSize = .zero, from source: PadSource) {
         guard source == .touch else {
             if isPlaying { Runtime.hold(buttons, from: source) }
             return
@@ -151,11 +151,14 @@ final class InputHub {
         if isPlaying {
             spent.formIntersection(buttons)
             Runtime.hold(buttons.subtracting(spent), from: .touch)
+            let counts = spent.isDisjoint(with: [.up, .down, .left, .right])
+            Runtime.point(x: counts ? Float(stick.width) : 0, y: counts ? Float(-stick.height) : 0)
         } else { navigate(buttons, before) }
     }
 
     private func release() {
         for source in [PadSource.touch, .keyboard, .mouse] { Runtime.hold([], from: source) }
+        Runtime.point(x: 0, y: 0)
         #if os(macOS)
         for key in rawKeys { Runtime.setKey(key, down: false) }
         rawKeys = []

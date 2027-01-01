@@ -54,7 +54,9 @@ Times are game seconds. The actions and environment variables are listed at the 
 
 `tools/recomp` finds the functions (`discover.py`) and writes one C function for each (`emit.py`) into `generated/<leon|claire>/`, with a table from guest address to function. The support macros are in `runtime/include/recomp.h`. x86 registers are C locals inside a function and are copied to the global `CPU` struct around calls, so hooks and API functions see correct registers and may change them. Flags cross a call only where the translator proved that somebody reads them.
 
-`config/hooks.json` names functions of the original that the runtime replaces or watches, **by address and by the SHA-256 of the executable**. A hook is `extern "C" void hook_x(CPU *c, GuestFn original)` in `runtime/src/hooks.cpp` and needs an address for each of the two programs. The binding is made during translation, so a new or moved hook needs `--only-code` and a rebuild. Hooks carry everything the port adds inside the game: controller input, auto-aim, vibration, saving settings early, and telling the app what is going on (`gamepad::Situation`).
+`config/hooks.json` names functions of the original that the runtime replaces or watches, **by address and by the SHA-256 of the executable**. A hook is `extern "C" void hook_x(CPU *c, GuestFn original)` in `runtime/src/hooks.cpp` and needs an address for each of the two programs. The binding is made during translation, so a new or moved hook needs `--only-code` and a rebuild. Hooks carry everything the port adds inside the game: controller input, modern controls, auto-aim, vibration, saving settings early, and telling the app what is going on (`gamepad::Situation`).
+
+Modern controls (`steer` in `hooks.cpp`) turn the character towards where the stick points in the current camera's picture and then tell the game "forward"; walking, collisions, stairs and pushing stay the game's own. The buttons are changed only while the game's control function runs and put back afterwards, because the game derives the next frame's presses from them. After a camera cut the old view counts until the stick moves on by 40°.
 
 ### Runtime: the stand-in for Windows
 
@@ -100,6 +102,7 @@ Times are game seconds. The actions and environment variables are listed at the 
 - iPhone and iPad: landscape only. Keyboard and mouse: Mac only. Controllers: native (GameController) on both.
 - The selection screen and the pause menu take the game's own controls (stick or arrows, action, cancel); on iPhone their rows and pictures do not react to taps. Options is an ordinary list for touch and mouse that can also be set with a controller.
 - The touch stick must not cover the picture. The buttons form a fan around the thumb, and their labels follow `Situation`.
+- Modern controls are the default, on Mac and iPhone alike. *Modern controls* in Options switches to the original tank controls and applies at once. The D-pad always keeps the original controls.
 - While touch is in use, the game aims by itself in both modes. A controller restores the original behaviour, switching live when it is connected or disconnected. The Mac never forces auto-aim.
 - The Builder looks like the quiet room with the typewriter: one picture, night that turns to morning with the progress, Liquid Glass panels on it, and only the main button tinted. Pictures from the game appear in it only after the player's copy was converted.
 - The app icon is the typewriter, generated for this project. No icon, and no picture in the source of the apps, may come from the game.

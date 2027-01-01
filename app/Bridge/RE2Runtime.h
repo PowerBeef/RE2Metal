@@ -60,6 +60,10 @@ NS_SWIFT_NAME(Runtime)
 + (void)setFeedback:(void (^)(RE2Feedback what, float strength))feedback NS_SWIFT_NAME(setFeedback(_:));
 /// Whether the game aims by itself in Original Mode too (gamepad.h). May change during play.
 + (void)setAutoAim:(BOOL)on NS_SWIFT_NAME(setAutoAim(_:));
+/// Whether the stick points where the character should go on the screen, instead of turning it (gamepad.h). May change during play.
++ (void)setModernControls:(BOOL)on NS_SWIFT_NAME(setModernControls(_:));
+/// Where the stick drawn for touch points, `y` up. Its directions are held as well.
++ (void)pointAtX:(float)x y:(float)y NS_SWIFT_NAME(point(x:y:));
 /// Called on the main queue when the buttons start to mean something else.
 + (void)setSituation:(void (^)(RE2Situation now))situation NS_SWIFT_NAME(setSituation(_:));
 + (void)apply:(RE2Options)options;

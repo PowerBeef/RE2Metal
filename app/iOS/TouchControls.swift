@@ -117,7 +117,7 @@ struct TouchControls: View {
             ForEach(PlayLayout.Control.allCases) { control in
                 if let face = control.face(place) { button(control, face).transition(.opacity) }
             }
-            TouchPad(layout: layout, place: place, state: touches, input: input, haptics: settings.haptics)
+            TouchPad(layout: layout, place: place, state: touches, input: input, haptics: settings.haptics, modern: settings.modernControls)
                 .accessibilityHidden(!plays)  // VoiceOver uses the app's menus themselves
         }
         .animation(.easeOut(duration: 0.15), value: place)
@@ -169,7 +169,7 @@ final class TouchState {
     var stick = CGSize.zero  // -1...1, y down
     var stickBase: CGPoint?
     var stickHeld = false
-    /// The stick is at its edge and points forward, the only way the game runs.
+    /// The stick is over its edge. With the original controls it must point forward, the only way the game runs.
     var runs = false
     @ObservationIgnored weak var input: InputHub?
 
@@ -184,7 +184,8 @@ final class TouchState {
     func send() {
         var all = pressed.values.reduce(into: directions) { $0.formUnion($1) }
         if runs { all.insert(.dash) }
-        input?.hold(all, from: .touch)
+        // Close to its middle a stick means nothing yet.
+        input?.hold(all, stick: directions.isEmpty ? .zero : stick, from: .touch)
     }
     var directions: PadButtons { Runtime.directions(x: Float(stick.width), y: Float(-stick.height)) }
 }
@@ -195,19 +196,20 @@ private struct TouchPad: UIViewRepresentable {
     let place: PlayLayout.Place
     let state: TouchState
     let input: InputHub
-    let haptics: Bool
+    let haptics: Bool, modern: Bool
 
     func makeUIView(context: Context) -> PadView { PadView(state: state) }
     func updateUIView(_ view: PadView, context: Context) {
         state.input = input
         view.haptics = haptics
+        view.modern = modern
         if view.layout != layout { view.layout = layout }
         if view.place != place { view.place = place }
     }
 
     final class PadView: UIView {
         var layout: PlayLayout? { didSet { reset() } }
-        var haptics = true
+        var haptics = true, modern = false
         var place = PlayLayout.Place.selection { didSet { placeChanged() } }
         /// `nil` in the app's own menus.
         private var situation: GameSituation? { if case .game(let now) = place { now } else { nil } }
@@ -341,7 +343,7 @@ private struct TouchPad: UIViewRepresentable {
             if length > 1 { x /= length; y /= length }
             state.stick = CGSize(width: x, height: y)
             // Up to the edge walks, over it runs. Going back takes a little more, so it does not flicker.
-            let runs = length > (state.runs ? 1.05 : 1.2) && state.directions.contains(.up) && situation == .walking
+            let runs = length > (state.runs ? 1.05 : 1.2) && (modern || state.directions.contains(.up)) && situation == .walking
             if runs != state.runs {
                 state.runs = runs
                 if runs, haptics { tick.impactOccurred(intensity: 0.6) }

@@ -7,7 +7,7 @@ enum OptionRow: CaseIterable {
     #if os(macOS)
     case fullScreen
     #endif
-    case detail, smoothTextures, fillsScreen, brightness, volume
+    case detail, smoothTextures, fillsScreen, brightness, volume, modernControls
     #if os(iOS)
     case touchOpacity
     #endif
@@ -30,6 +30,7 @@ extension GameSettings {
         case .fillsScreen: fillsScreen = step > 0
         case .brightness: brightness = moved(brightness, by: step, in: Self.brightnessRange)
         case .volume: volume = moved(volume, by: step, in: Self.volumeRange)
+        case .modernControls: modernControls = step > 0
         #if os(iOS)
         case .touchOpacity: touchOpacity = moved(touchOpacity, by: step, in: Self.touchOpacityRange)
         #endif
@@ -49,6 +50,7 @@ extension GameSettings {
             detail = all[(all.firstIndex(of: detail)! + 1) % all.count]
         case .smoothTextures: smoothTextures.toggle()
         case .fillsScreen: fillsScreen.toggle()
+        case .modernControls: modernControls.toggle()
         case .haptics: haptics.toggle()
         default: break
         }
@@ -98,6 +100,9 @@ struct OptionsForm: View {
                 .row(.volume, marked)
             }
             Section("Controls") {
+                Toggle("Modern controls", isOn: $settings.modernControls).row(.modernControls, marked)
+                Text(settings.modernControls ? Self.modern : "As in the original: left and right turn the character, up walks ahead.")
+                    .font(.footnote).foregroundStyle(.secondary)
                 #if os(iOS)
                 LabeledContent("Touch controls") {
                     Slider(value: $settings.touchOpacity, in: GameSettings.touchOpacityRange).accessibilityLabel("Visibility of the touch controls")
@@ -135,6 +140,12 @@ struct OptionsForm: View {
         }
         .formStyle(.grouped)
     }
+
+    #if os(macOS)
+    private static let modern: LocalizedStringKey = "The character goes where the stick or the direction keys point on the screen. Pushed all the way, the stick runs. The directional pad of a controller keeps the original controls."
+    #else
+    private static let modern: LocalizedStringKey = "The character goes where the stick points on the screen. Pushed all the way, it runs. The directional pad of a controller keeps the original controls."
+    #endif
 
     /// A part of a controller, with the symbol most of them carry.
     private struct Part {

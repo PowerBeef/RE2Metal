@@ -41,6 +41,20 @@ inline uint32_t directions(float x, float y, float reach = 0.4f) {
 void set_auto_aim(bool on);
 bool auto_aim();
 
+// Modern controls: the stick points where the character should go on the screen, instead of
+// turning it to the left and right. So do the keyboard's direction keys. The control pad and
+// everything done with the weapon raised stay as in the original. Any thread, at any time.
+void set_modern(bool on);
+bool modern();
+struct Stick { float x = 0, y = 0; explicit operator bool() const { return x || y; } };  // `y` points up; zero at rest
+// Any thread: where the stick drawn for touch points. Its directions go to hold() as well.
+void point(Stick touch);
+// Game thread, after read(): where the player points at the moment.
+Stick pointing();
+inline Stick stick_of(uint32_t directions) {
+    return {(float)(!!(directions & kRight) - !!(directions & kLeft)), (float)(!!(directions & kUp) - !!(directions & kDown))};
+}
+
 // What the player should feel. `strength` is 0...1. Called on the game thread.
 enum Feedback { kShot, kHurt };
 extern void (*on_feedback)(Feedback what, float strength);

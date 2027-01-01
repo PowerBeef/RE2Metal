@@ -88,29 +88,121 @@ static void keep_settings(u32 write) {
     static int frames;
     if (++frames % 60 == 0 && settings_read()) call(write, {0, 0});
 }
+// Where each of the two programs keeps what the hooks below need.
+struct Places { u32 held, messages, state, rules, room, camera; };
+constexpr Places kLeon = {0x992C04, 0x9944D4, 0x99446C, 0x998FC4, 0x992C1C, 0x999118};
+constexpr Places kClaire = {0x992C84, 0x994554, 0x9944EC, 0x999044, 0x992C9C, 0x999198};
+// The game's own words for buttons, and what the character does (the byte at 5 of its body).
+constexpr u32 kGameForward = 0x11, kGameMoves = 0xC3F, kGameRun = 0x200;
+enum { kStands, kWalks, kRuns, kStepsBack, kTurns, kRaised, kPushes = 10 };
+
+// Modern controls (gamepad.h). Walking stays the game's own business: it turns the character
+// towards where the stick points on the screen and then tells the game "forward".
+// Angles are the game's: 4096 to the circle, 0 along the x axis, growing to the right.
+static gamepad::Stick wish;
+static struct Course {
+    bool going;
+    int view, camera;      // the way the camera looks that the stick goes by, and the camera on screen
+    bool kept;             // the picture has changed since: the old way counts until the stick moves on
+    int at_cut;            // where the stick pointed then
+    bool raised;           // the weapon came up while walking: that direction is not meant for it
+    int at_raise;
+    int idle, stuck;       // steps without steering, and steps in which something was in the way
+    int x, z, wanted;      // where the last step began, and how far it was meant to lead
+} course;
+static struct Reset { Reset() { on_reset([] { course = {}; }); } } reset_;
+static int difference(int a, int b) { return ((a - b + 2048) & 4095) - 2048; }
+static int angle(double right, double up) { return (int)lround(atan2(right, up) * 2048 / M_PI); }
+static int camera_view(const Places &at) {
+    u32 camera = w32(w32(at.room) + 0x24) + 32 * (u32)w16(at.camera);  // its position is at 4, what it looks at is at 16
+    return angle((i32)w32(camera + 12) - (i32)w32(camera + 24), (i32)w32(camera + 16) - (i32)w32(camera + 4));
+}
+// Returns the buttons to go by. `left` is how far the character still has to turn.
+static u32 steer(u32 body, u32 held, const Places &at, int &left) {
+    constexpr int kTurn = 384, kNewCourse = 450, kAlongside = 700;  // half a turn takes a fifth of a second
+    Course &to = course;
+    int doing = w8(body + 5), stick = angle(wish.x, wish.y), camera = w16(at.camera);
+    if (!wish || w8(body + 4) != 1) {
+        to.going = to.raised = false;
+        return held;
+    }
+    if (doing == kRaised) {
+        if (to.going) {
+            to.raised = true;
+            to.at_raise = stick;
+        }
+        to.going = false;
+        if (to.raised && abs(difference(stick, to.at_raise)) < kNewCourse) return held & ~kGameMoves;
+        to.raised = false;
+        return held;
+    }
+    if (doing > kTurns && doing != kPushes) return held;
+    if (!to.going || to.idle > 5) to = {.going = true, .view = camera_view(at), .camera = camera};
+    to.idle = 0;
+    if (camera != to.camera) {
+        to.camera = camera;
+        if (!to.kept) to.at_cut = stick;
+        to.kept = true;
+    }
+    if (to.kept && abs(difference(stick, to.at_cut)) > kNewCourse) {
+        to.kept = false;
+        to.view = camera_view(at);
+    }
+    int turn = difference(to.view + stick, w16(body + 0x76));
+    held &= ~kGameMoves;
+    if (doing == kPushes) return abs(turn) < kAlongside ? held | kGameForward : held;  // the game lines it up by itself
+    int step = std::clamp(turn, -kTurn, kTurn);
+    w16(body + 0x76) = (u16)((w16(body + 0x76) + step) & 4095);
+    left = turn - step;
+    return held | kGameForward;
+}
+
 // void control(body): turns the buttons into what the character does. It runs only
 // while the player is in charge of them, which tells play from everything else.
 static bool dash, in_charge;
 static gamepad::Situation doing;
-static void control(CPU *c, GuestFn original, u32 held, u32 messages, u32 state, u32 rules) {
-    constexpr u32 kGameRun = 0x200, kMessage = 0x1000000, kNoAutoAim = 1;  // in the game's own words for buttons, state and rules
-    u32 body = arg(c, 0);
-    bool message = w32(messages) & kMessage, add = dash && !message && !(w32(held) & kGameRun);
-    if (add) w32(held) |= kGameRun;  // here and not in the pad, where running also means cancel
+static void control(CPU *c, GuestFn original, const Places &at) {
+    constexpr u32 kMessage = 0x1000000, kDemo = 0x2000, kNoAutoAim = 1;
+    u32 body = arg(c, 0), held = w32(at.held), now = held;
+    bool message = w32(at.messages) & kMessage, runs = dash && !message;
+    int left = 0, x = (i32)w32(body + 0x38), z = (i32)w32(body + 0x40);
+    bool steers = gamepad::modern() && !message && !(w32(at.state) & kDemo);
+    if (steers) {
+        now = steer(body, held, at, left);
+        // Running never pushes anything, and against a wall it looks silly: walk there.
+        course.stuck = course.going && course.wanted > 20 && hypot(x - course.x, z - course.z) < course.wanted * 0.4 ? course.stuck + 1 : 0;
+        if (!course.going || course.stuck > 5) runs = false;
+    }
+    if (runs) now |= kGameRun;  // here and not in the pad, where running also means cancel
+    w32(at.held) = now;
     // The rule is saved with the game and belongs to the mode chosen there, so it is lifted
     // only while the game's aiming code runs. Nothing else reads it.
-    u32 rule = w32(rules) & kNoAutoAim;
-    if (gamepad::auto_aim()) w32(rules) &= ~kNoAutoAim;
+    u32 rule = w32(at.rules) & kNoAutoAim;
+    if (gamepad::auto_aim()) w32(at.rules) &= ~kNoAutoAim;
     original(c);
-    bool by_itself = !(w32(rules) & kNoAutoAim) && (w32(state) & 0x840) != 0x840;
-    w32(rules) |= rule;
-    if (add) w32(held) &= ~kGameRun;
+    bool by_itself = !(w32(at.rules) & kNoAutoAim) && (w32(at.state) & 0x840) != 0x840;
+    w32(at.rules) |= rule;
+    w32(at.held) = held;
     in_charge = !message;
-    bool raised = w8(body + 4) == 1 && w8(body + 5) == 5;
-    doing = !raised ? gamepad::kWalking : by_itself ? gamepad::kTargeting : gamepad::kArmed;
+    int does = w8(body + 4) == 1 ? w8(body + 5) : -1;
+    if (steers && course.going) {
+        int dx = (i32)w32(body + 0x38) - x, dz = (i32)w32(body + 0x40) - z;
+        // While it still turns, it gets ahead only as far as it faces the right way already.
+        double share = std::max(0.0, cos(left * M_PI / 2048));
+        if (left && (does == kWalks || does == kRuns)) {
+            dx = (int)(dx * share);
+            dz = (int)(dz * share);
+            w32(body + 0x38) = (u32)(x + dx);
+            w32(body + 0x40) = (u32)(z + dz);
+        }
+        course.x = x;
+        course.z = z;
+        course.wanted = (int)hypot(dx, dz);
+    }
+    doing = does != kRaised ? gamepad::kWalking : by_itself ? gamepad::kTargeting : gamepad::kArmed;
 }
-extern "C" void hook_control_leon(CPU *c, GuestFn original) { control(c, original, 0x992C04, 0x9944D4, 0x99446C, 0x998FC4); }
-extern "C" void hook_control_claire(CPU *c, GuestFn original) { control(c, original, 0x992C84, 0x994554, 0x9944EC, 0x999044); }
+extern "C" void hook_control_leon(CPU *c, GuestFn original) { control(c, original, kLeon); }
+extern "C" void hook_control_claire(CPU *c, GuestFn original) { control(c, original, kClaire); }
 
 static void tell_situation(u32 body) {
     static int frames;  // without control; a few are normal, for example when a room changes
@@ -127,6 +219,9 @@ static void pad(CPU *c, GuestFn original, u32 body, u32 items, u32 second, u32 w
     tell_situation(body);
     original(c);
     u32 buttons = gamepad::read();
+    wish = gamepad::pointing();
+    if (!wish) wish = gamepad::stick_of(c->eax);  // the keys of the game's own configuration
+    course.idle++;
     dash = buttons & gamepad::kDash;
     buttons &= 0xFFFF;
     c->eax |= buttons;

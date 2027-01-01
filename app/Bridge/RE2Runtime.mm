@@ -66,6 +66,8 @@ static void (^situation)(RE2Situation);
     };
 }
 + (void)setAutoAim:(BOOL)on { gamepad::set_auto_aim(on); }
++ (void)setModernControls:(BOOL)on { gamepad::set_modern(on); }
++ (void)pointAtX:(float)x y:(float)y { gamepad::point({x, y}); }
 + (void)setSituation:(void (^)(RE2Situation))block {
     situation = block;
     gamepad::on_situation = [](gamepad::Situation now) {
