@@ -495,13 +495,20 @@ void flush_guest_pixels(Surface *s) {
 }
 
 // ---------------------------------------------------------------- output
+// The game's picture is 4:3. A movie lies inside it: the game puts all of them, 640 x 320,
+// in the middle of its 640 x 480, however wide the display is.
+constexpr double kPicture = 4.0 / 3.0;
+CGSize inside(CGSize box, double aspect) {
+    if (box.width / box.height > aspect) return CGSizeMake(round(box.height * aspect), box.height);
+    return CGSizeMake(box.width, round(box.width / aspect));
+}
 MTLViewport fit(CGSize out, double aspect, bool stretch) {
-    double w = out.width, h = out.height;
+    CGSize s = out;
     if (!stretch) {
-        if (w / h > aspect) w = round(h * aspect);
-        else h = round(w / aspect);
+        s = inside(out, kPicture);
+        if (aspect != kPicture) s = inside(s, aspect);
     }
-    return {floor((out.width - w) / 2), floor((out.height - h) / 2), w, h, 0, 1};
+    return {floor((out.width - s.width) / 2), floor((out.height - s.height) / 2), s.width, s.height, 0, 1};
 }
 void screen_pass(id<MTLTexture> to, id<MTLTexture> from, MTLViewport view, bool bicubic, float brightness, id<MTLRenderPipelineState> pipeline, float scale) { @autoreleasepool {
     MTL4RenderPassDescriptor *d = [MTL4RenderPassDescriptor new];
@@ -783,7 +790,7 @@ void present(Surface *s) {
     flush_guest_pixels(s);
     if (pass_surface == s) end_pass(true);
     Target *t = target_of(s);
-    show_image(t->drawn ? t->color : nil, 4.0 / 3.0, false);
+    show_image(t->drawn ? t->color : nil, kPicture, false);
 }
 
 void forget(Surface *s) {
