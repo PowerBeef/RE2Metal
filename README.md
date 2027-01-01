@@ -89,6 +89,10 @@ The prepared game stays in `~/Library/Application Support/RE2Metal Builder`, abo
     <td width="50%" align="center" valign="top"><img src="docs/images/slot-metal.svg" width="120" alt=""><br><b>Metal 4.1</b><br>Far sharper than in 1999, with smooth edges</td>
   </tr>
   <tr>
+    <td width="50%" align="center" valign="top"><img src="docs/images/slot-modern.svg" width="120" alt=""><br><b>Modern controls</b><br>Point where you want to go, as in the later remasters</td>
+    <td width="50%" align="center" valign="top"><img src="docs/images/slot-tank.svg" width="120" alt=""><br><b>Tank controls</b><br>For purists: the original ones are one switch away</td>
+  </tr>
+  <tr>
     <td width="50%" align="center" valign="top"><img src="docs/images/slot-stories.svg" width="120" alt=""><br><b>Leon and Claire</b><br>Both stories in one app</td>
     <td width="50%" align="center" valign="top"><img src="docs/images/slot-controllers.svg" width="120" alt=""><br><b>Controllers</b><br>Xbox, PlayStation, Nintendo and MFi, with vibration</td>
   </tr>
@@ -105,7 +109,7 @@ The prepared game stays in `~/Library/Application Support/RE2Metal Builder`, abo
 
 ## Controls
 
-### Modern or original movement
+### Modern or tank controls
 
 You move as in the later remasters of the series: the character goes where you point on the screen.
 
@@ -114,8 +118,9 @@ You move as in the later remasters of the series: the character goes where you p
 - **When the camera changes,** keep holding the stick and the character keeps going the same way. Point it somewhere else,
   and the new picture counts.
 - **With the weapon up,** left and right turn and up and down aim, as in the original.
-- **For the controls of 1999,** switch off *Options › Modern controls*, at any time, even in the middle of a game. Left and
-  right then turn the character, and up walks ahead. The D-pad of a controller always works this way.
+- **Purists get the tank controls of 1999 back** by switching off *Options › Modern controls*, at any time, even in the
+  middle of a game. Left and right then turn the character, and up walks ahead. The D-pad of a controller always works
+  this way.
 
 ### Touch
 
